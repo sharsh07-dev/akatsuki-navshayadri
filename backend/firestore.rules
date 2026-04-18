@@ -1,0 +1,111 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helpers ───────────────────────────────────────────────────────────────
+    function isAuth() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return request.auth.uid == uid;
+    }
+    function hasRole(role) {
+      return isAuth() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == role;
+    }
+    function isAdmin() { return hasRole('admin'); }
+    function isMentor() { return hasRole('mentor'); }
+
+    // ── users ─────────────────────────────────────────────────────────────────
+    match /users/{userId} {
+      allow read: if isAuth() && (isOwner(userId) || isAdmin());
+      allow create: if isAuth() && isOwner(userId);
+      allow update: if isAuth() && (isOwner(userId) || isAdmin());
+      allow delete: if isAdmin();
+
+      match /xp_log/{logId} {
+        allow read: if isOwner(userId) || isAdmin();
+        allow write: if false; // Cloud Functions only
+      }
+    }
+
+    // ── sessions ──────────────────────────────────────────────────────────────
+    match /sessions/{sessionId} {
+      allow read: if isAuth() &&
+        (resource.data.userId == request.auth.uid || isAdmin() || isMentor());
+      allow create: if isAuth() &&
+        request.resource.data.userId == request.auth.uid;
+      allow update: if isAuth() &&
+        resource.data.userId == request.auth.uid;
+      allow delete: if isAdmin();
+    }
+
+    // ── quizzes ───────────────────────────────────────────────────────────────
+    match /quizzes/{quizId} {
+      allow read: if isAuth() &&
+        (resource.data.userId == request.auth.uid || isAdmin() || isMentor());
+      allow create: if isAuth() &&
+        request.resource.data.userId == request.auth.uid;
+      allow update: if false; // Cloud Functions only
+      allow delete: if isAdmin();
+    }
+
+    // ── predictions ───────────────────────────────────────────────────────────
+    match /predictions/{userId} {
+      allow read: if isAuth() && (isOwner(userId) || isAdmin() ||
+        // Parent can read their child's predictions
+        get(/databases/$(database)/documents/users/$(userId)).data.parentId == request.auth.uid);
+      allow write: if false; // Cloud Functions only
+    }
+
+    // ── notes ────────────────────────────────────────────────────────────────
+    match /notes/{noteId} {
+      allow read: if isAuth() &&
+        (resource.data.userId == request.auth.uid || isAdmin());
+      allow create, update: if isAuth() &&
+        request.resource.data.userId == request.auth.uid;
+      allow delete: if isAuth() &&
+        resource.data.userId == request.auth.uid;
+
+      match /flashcards/{cardId} {
+        allow read, write: if isAuth() &&
+          get(/databases/$(database)/documents/notes/$(noteId)).data.userId == request.auth.uid;
+      }
+    }
+
+    // ── linkedin_posts ────────────────────────────────────────────────────────
+    match /linkedin_posts/{postId} {
+      allow read, write: if isAuth() &&
+        resource.data.userId == request.auth.uid;
+      allow read: if isAdmin();
+    }
+
+    // ── mastery ───────────────────────────────────────────────────────────────
+    match /mastery/{masteryId} {
+      allow read: if isAuth() &&
+        (resource.data.userId == request.auth.uid || isAdmin() || isMentor());
+      allow write: if false; // Cloud Functions only
+    }
+
+    // ── alerts ────────────────────────────────────────────────────────────────
+    match /alerts/{alertId} {
+      allow read: if isAuth() &&
+        (resource.data.userId == request.auth.uid ||
+         resource.data.parentId == request.auth.uid || isAdmin());
+      allow update: if isAuth() &&
+        resource.data.parentId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow write: if false; // Cloud Functions only
+    }
+
+    // ── mentor_sessions ───────────────────────────────────────────────────────
+    match /mentor_sessions/{sessionId} {
+      allow read: if isAuth() &&
+        (resource.data.mentorId == request.auth.uid ||
+         resource.data.studentId == request.auth.uid || isAdmin());
+      allow create: if isAuth();
+      allow update: if isAuth() &&
+        (resource.data.mentorId == request.auth.uid || isAdmin());
+    }
+  }
+}

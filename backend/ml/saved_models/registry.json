@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "trained_at": "2026-04-17T16:46:55.271798",
+  "dataset_rows": 12000,
+  "models": {
+    "attention": {
+      "file": "attention_model.pkl",
+      "type": "regression",
+      "target": "attention_score"
+    },
+    "performance": {
+      "file": "performance_model.pkl",
+      "type": "regression",
+      "target": "quiz_score"
+    },
+    "style": {
+      "file": "style_model.pkl",
+      "type": "multiclass",
+      "target": "style_label"
+    },
+    "dropout": {
+      "file": "dropout_model.pkl",
+      "type": "multiclass",
+      "target": "dropout_label"
+    }
+  }
+}

@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdaptEd — AI-Powered Adaptive Learning</title>
+  <meta name="description" content="AdaptEd is an AI-powered adaptive learning platform that personalizes your education path in real-time, validates content from academic sources, and evolves with your performance." />
+  <meta name="keywords" content="adaptive learning, AI education, personalized learning, online education, academic content" />
+  <meta property="og:title" content="AdaptEd — AI-Powered Adaptive Learning" />
+  <meta property="og:description" content="Learn smarter. AdaptEd learns how you learn, validates what it teaches, and adapts what comes next." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>" />
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- VIEW: LANDING                                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="view-landing" class="view">
+
+  <!-- Animated background -->
+  <div class="landing-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar landing-content">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">🧠</div>
+      <span class="nav-brand-text">AdaptEd</span>
+    </div>
+    <div class="nav-links">
+      <a href="#features"   class="nav-link">Features</a>
+      <a href="#how-it-works" class="nav-link">How it Works</a>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button id="landing-login-btn"  class="btn btn-ghost"    data-nav="auth">Sign In</button>
+      <button id="landing-signup-btn" class="btn btn-primary"  data-nav="auth">Get Started</button>
+    </div>
+  </nav>
+
+  <div class="landing-content">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          AI-Powered · Adaptive · Academic
+        </div>
+        <h1 class="hero-title">
+          Learn Smarter with<br>
+          <span class="hero-title-grad">AI That Adapts</span><br>to You
+        </h1>
+        <p class="hero-sub">
+          AdaptEd learns how you learn, validates academic content, and personalizes every module — evolving your path in real-time.
+        </p>
+        <div class="hero-cta">
+          <button id="hero-start-btn" class="btn btn-primary btn-lg" data-nav="auth">
+            🚀 Start Learning Free
+          </button>
+          <a href="#how-it-works" class="btn btn-outline btn-lg">See How It Works</a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-num">100%</div>
+            <div class="hero-stat-lbl">Adaptive Content</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">✓</div>
+            <div class="hero-stat-lbl">Academic Sources</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">AI</div>
+            <div class="hero-stat-lbl">Driven Quizzes</div>
+          </div>
+          <div>
+            <div class="hero-stat-num">∞</div>
+            <div class="hero-stat-lbl">Learning Paths</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" id="features">
+      <div class="section-label">Platform Features</div>
+      <h2 class="section-title">Everything You Need to Learn Effectively</h2>
+      <p class="section-sub">A complete adaptive learning system powered by cutting-edge AI and verified academic sources.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon fi-purple">🧠</div>
+          <h3 class="feature-title">Adaptive Learning Engine</h3>
+          <p class="feature-desc">Analyzes your time, hints, retries, and scores to dynamically reshape future modules around your unique learning style.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-green">✓</div>
+          <h3 class="feature-title">AdaptEd Verified Content</h3>
+          <p class="feature-desc">Every module passes a triple-check: credibility, currency, and accuracy, before earning the AdaptEd Verified badge.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-amber">📊</div>
+          <h3 class="feature-title">Performance Analytics</h3>
+          <p class="feature-desc">Live charts tracking scores, time-per-question, hint usage, and retry rates across all your modules.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-pink">🎯</div>
+          <h3 class="feature-title">AI-Generated Quizzes</h3>
+          <p class="feature-desc">Every quiz is freshly generated from your module content — with hints, explanations, and adaptive difficulty.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-cyan">🗺️</div>
+          <h3 class="feature-title">Dynamic Learning Path</h3>
+          <p class="feature-desc">Modules build on each other. Weak concepts from Module 1 are reinforced in Module 2 automatically.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon fi-violet">📋</div>
+          <h3 class="feature-title">Personalized Education Plan</h3>
+          <p class="feature-desc">A living plan that highlights your strengths, focus areas, and next steps — updated after every quiz.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-section" id="how-it-works">
+      <div class="how-inner">
+        <div class="section-label">The Process</div>
+        <h2 class="section-title">From Topic to Mastery</h2>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3 class="step-title">Choose a Topic</h3>
+            <p class="step-desc">Enter any subject. AdaptEd starts building a personalized module at the right level.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3 class="step-title">Learn & Verify</h3>
+            <p class="step-desc">AI generates academically validated content with sources — earning the AdaptEd Verified badge.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3 class="step-title">Take the Quiz</h3>
+            <p class="step-desc">Every question is tracked. Time, hints, and retries are silently measured to understand how you think.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3 class="step-title">Adapt & Evolve</h3>
+            <p class="step-desc">Your next module auto-adjusts in difficulty and reinforces whatever you found hard. Forever.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+      <p>© 2025 AdaptEd · Built with 🧠 and AI · All content is generated and validated by Gemini AI</p>
+    </footer>
+
+  </div><!-- /landing-content -->
+</div><!-- /view-landing -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- VIEW: AUTH (Login / Signup)                            -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="view-auth" class="view">
+  <div class="auth-container">
+
+    <div class="auth-brand">
+      <div class="auth-brand-logo">🧠</div>
+      <div class="auth-brand-name">AdaptEd</div>
+      <div class="auth-brand-sub">AI-Powered Adaptive Learning</div>
+    </div>
+
+    <div class="auth-card">
+      <!-- Tabs -->
+      <div class="auth-tabs">
+        <button class="auth-tab tab-active" id="tab-signup" data-tab="signup">Create Account</button>
+        <button class="auth-tab"            id="tab-login"  data-tab="login">Sign In</button>
+      </div>
+
+      <!-- Signup -->
+      <div class="auth-pane pane-active" id="signup-pane">
+        <h2 class="auth-form-title">Start your learning journey</h2>
+        <p class="auth-form-sub">Free forever. No credit card required.</p>
+        <form id="signup-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="signup-name">Full Name</label>
+            <input class="form-input" type="text" id="signup-name" name="name" placeholder="Your full name" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-email">Email Address</label>
+            <input class="form-input" type="email" id="signup-email" name="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="signup-password">Password</label>
+            <div class="input-row">
+              <input class="form-input" type="password" id="signup-password" name="password" placeholder="Min. 6 characters" autocomplete="new-password" required />
+              <button type="button" class="toggle-key-vis btn btn-icon" style="color:var(--txt-3)">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px;">
+            Create Account →
+          </button>
+        </form>
+        <p class="auth-footer">
+          Already have an account?
+          <span class="auth-switch-link" onclick="document.getElementById('tab-login').click()">Sign in</span>
+        </p>
+      </div>
+
+      <!-- Login -->
+      <div class="auth-pane" id="login-pane">
+        <h2 class="auth-form-title">Welcome back</h2>
+        <p class="auth-form-sub">Continue your adaptive learning journey.</p>
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input class="form-input" type="email" id="login-email" name="email" placeholder="you@example.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">Password</label>
+            <div class="input-row">
+              <input class="form-input" type="password" id="login-password" name="password" placeholder="Your password" autocomplete="current-password" required />
+              <button type="button" class="toggle-key-vis btn btn-icon" style="color:var(--txt-3)">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:4px;">
+            Sign In →
+          </button>
+        </form>
+        <p class="auth-footer">
+          New to AdaptEd?
+          <span class="auth-switch-link" onclick="document.getElementById('tab-signup').click()">Create account</span>
+        </p>
+      </div>
+    </div>
+
+    <p style="text-align:center;margin-top:16px;font-size:0.82rem;color:var(--txt-3);">
+      <span class="auth-switch-link" data-nav="landing">← Back to homepage</span>
+    </p>
+  </div>
+</div><!-- /view-auth -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- VIEW: ONBOARDING (API Key Setup)                       -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="view-onboarding" class="view">
+  <div class="onboard-card">
+    <!-- Dynamic heading: set by JS to 'Connect' or 'Change' -->
+    <div class="onboard-icon" id="onboard-icon">🔑</div>
+    <h1 class="onboard-title" id="onboard-title" style="font-size:1.8rem;">Connect Your AI Engine</h1>
+    <p class="onboard-sub" id="onboard-sub">
+      AdaptEd uses Google Gemini to generate verified academic content and adaptive quizzes.
+      Your API key is stored only in your browser — never sent to any server.
+    </p>
+
+    <!-- Current key status banner (shown when changing) -->
+    <div id="onboard-current-key-banner" class="onboard-current-banner hidden">
+      <span class="ocb-dot"></span>
+      <span id="onboard-current-key-preview">Key already set</span>
+      <button id="onboard-clear-key-btn" class="btn btn-danger btn-sm" style="margin-left:auto;">✕ Clear Key</button>
+    </div>
+
+    <div class="onboard-key-box">
+      <div class="onboard-key-label">Gemini API Key</div>
+      <div class="input-row">
+        <input class="form-input" type="password" id="api-key-input" placeholder="Paste your API key here…" />
+        <button type="button" class="toggle-key-vis btn btn-icon" style="color:var(--txt-3)">👁</button>
+      </div>
+    </div>
+
+    <!-- Model selector -->
+    <div class="onboard-key-box" style="margin-top:0;">
+      <div class="onboard-key-label">AI Model <span style="color:var(--txt-3);font-weight:400;">(llama-3.1-8b-instant recommended — fastest &amp; highest free-tier limit)</span></div>
+      <select class="form-input" id="model-select">
+        <option value="llama-3.1-8b-instant">llama-3.1-8b-instant — 14,400 req/day ✓ Fastest</option>
+        <option value="mixtral-8x7b-32768">mixtral-8x7b-32768 — 14,400 req/day (balanced)</option>
+        <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile — 500 req/day (smartest)</option>
+      </select>
+    </div>
+
+    <button id="save-api-key-btn" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+      🚀 Save &amp; Start Learning
+    </button>
+
+    <!-- Back to dashboard (shown when user already has a key and is just changing it) -->
+    <button id="onboard-back-btn" class="btn btn-ghost" style="width:100%;justify-content:center;margin-top:10px;display:none;">
+      ← Back to Dashboard
+    </button>
+
+    <div style="margin-top:20px;text-align:center;">
+      <p style="font-size:0.85rem;color:var(--txt-3);margin-bottom:8px;">Need a free API key?</p>
+      <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="onboard-link">
+        🔗 Get one free at Google AI Studio →
+      </a>
+    </div>
+
+    <div style="margin-top:24px;padding:14px;background:var(--bg-2);border-radius:var(--radius-sm);text-align:left;">
+      <p style="font-size:0.8rem;color:var(--txt-3);line-height:1.6;">
+        <strong style="color:var(--txt-2);">Privacy Note:</strong>
+        Your API key is saved to <code style="color:var(--primary);">localStorage</code> in your browser only.
+        AdaptEd never transmits your key to any external service beyond Google's own Gemini API.
+      </p>
+    </div>
+  </div>
+</div><!-- /view-onboarding -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- VIEW: DASHBOARD                                         -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="view-dashboard" class="view">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">🧠</div>
+      <span class="nav-brand-text">AdaptEd</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link active" data-nav="dashboard">Dashboard</a>
+      <a class="nav-link" data-nav="profile">My Plan</a>
+    </div>
+    <div class="nav-user">
+      <span id="active-model-badge" class="model-badge">gemini-1.5-flash</span>
+      <div class="nav-avatar" id="nav-avatar">U</div>
+      <span class="nav-username" id="nav-username">Learner</span>
+      <button class="btn btn-key-change btn-sm" id="nav-change-key-btn" title="Change your Gemini API key">🔑 API Key</button>
+      <button class="btn btn-ghost btn-sm" id="nav-logout-btn">Logout</button>
+    </div>
+  </nav>
+
+  <div class="dashboard-layout">
+
+    <!-- Sidebar: Learning Path -->
+    <aside class="dash-sidebar">
+      <div class="dash-sidebar-title">Learning Path</div>
+      <div id="learning-path-timeline"></div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+
+      <!-- Stats Row -->
+      <div id="dashboard-stats"></div>
+
+      <!-- Current Module Card -->
+      <div class="current-module-card-wrap">
+        <div class="dash-section-header">
+          <div class="dash-section-title">📍 Current Progress</div>
+        </div>
+        <div class="card card-glow" id="current-module-card">
+          <div class="no-module-msg">
+            <div class="no-module-icon">🚀</div>
+            <h3>Start Your First Module</h3>
+            <p class="text-muted">Enter a topic below and let AdaptEd build a personalized learning path.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Start Learning Box -->
+      <div class="start-box">
+        <h3 class="start-box-title">✨ Generate New Module</h3>
+        <p class="start-box-sub">Enter any topic and AdaptEd will create a validated, adaptive learning module just for you.</p>
+        <div class="start-search-row">
+          <input class="form-input" type="text" id="dash-topic-input" placeholder="e.g. Quantum Mechanics, CRISPR, Machine Learning…" />
+          <button id="generate-module-btn" class="btn btn-primary">Generate →</button>
+        </div>
+        <div class="topic-chips">
+          <button class="topic-chip" data-topic="Quantum Mechanics">⚛ Quantum Mechanics</button>
+          <button class="topic-chip" data-topic="Machine Learning">🤖 Machine Learning</button>
+          <button class="topic-chip" data-topic="Human Psychology">🧠 Psychology</button>
+          <button class="topic-chip" data-topic="Blockchain Technology">⛓ Blockchain</button>
+          <button class="topic-chip" data-topic="Climate Science">🌍 Climate Science</button>
+          <button class="topic-chip" data-topic="Neuroscience">🔬 Neuroscience</button>
+          <button class="topic-chip" data-topic="Thermodynamics">🔥 Thermodynamics</button>
+          <button class="topic-chip" data-topic="Evolutionary Biology">🧬 Evolution</button>
+        </div>
+      </div>
+
+      <!-- Performance Charts -->
+      <div class="dash-section-header">
+        <div class="dash-section-title">📊 Performance Analytics</div>
+      </div>
+      <div id="charts-section">
+        <div class="charts-placeholder">
+          <span>📊</span>
+          <p>Performance analytics will appear here after your first quiz</p>
+        </div>
+      </div>
+
+      <!-- Education Plan -->
+      <div class="dash-section-header">
+        <div class="dash-section-title">📋 Personalized Education Plan</div>
+        <button class="btn btn-ghost btn-sm" data-nav="profile">View Full Plan →</button>
+      </div>
+      <div class="card" id="education-plan">
+        <p class="plan-empty-msg">📋 Complete your first module to receive a personalized education plan.</p>
+      </div>
+
+    </main>
+  </div>
+</div><!-- /view-dashboard -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- VIEW: MODULE                                            -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="view-module" class="view">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button class="btn btn-ghost" data-nav="dashboard">← Dashboard</button>
+    <div class="nav-brand">
+      <div class="nav-brand-icon">🧠</div>
+      <span class="nav-brand-text">AdaptEd</span>
+    </div>
+    <div id="verified-badge" class="verified-badge badge-yes">
+      <span class="badge-check">✓</span> AdaptEd Verified
+    </div>
+  </nav>
+
+  <!-- Module Header -->
+  <div class="module-header">
+    <div>
+      <div class="mod-number-tag" id="mod-number">Module 1</div>
+      <h1 id="mod-title" style="font-size:1.8rem;margin:8px 0;">Loading…</h1>
+      <div class="module-meta">
+        <span class="meta-chip">📚 <span id="mod-topic">Topic</span></span>
+        <span class="meta-chip">📶 <span id="mod-difficulty">Intermediate</span></span>
+        <span class="meta-chip">⏱ <span id="mod-time">~10 min</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Previous Module Summary (hidden until module 2+) -->
+  <div id="prev-summary" class="hidden"></div>
+
+  <!-- Module Content -->
+  <div class="module-layout">
+    <div id="module-content">
+      <!-- Filled by JS -->
+    </div>
+
+    <!-- Image Recommendation — filled by JS shortly after module load -->
+    <div id="image-recommendation" class="hidden"></div>
+
+    <!-- Video Recommendations — filled by JS after module load -->
+    <div id="video-recommendations" class="hidden"></div>
+
+    <div class="module-footer">
+      <button id="start-quiz-btn" class="btn btn-primary btn-lg">
+        🎯 Take Quiz →
+      </button>
+    </div>
+  </div>
+
+</div><!-- /view-module -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- VIEW: QUIZ                                              -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="view-quiz" class="view">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">🧠</div>
+      <span class="nav-brand-text">AdaptEd · Quiz</span>
+    </div>
+    <span id="quiz-timer" class="quiz-timer">0s</span>
+  </nav>
+
+  <div class="quiz-layout">
+
+    <!-- Progress -->
+    <div class="quiz-header">
+      <span id="quiz-progress-text" class="quiz-progress-text">1 / 5</span>
+    </div>
+    <div class="quiz-pbar-track">
+      <div id="quiz-pbar" class="quiz-pbar-fill" style="width:0%"></div>
+    </div>
+
+    <!-- Concept Tag -->
+    <div id="quiz-concept-tag" class="quiz-concept-tag">Concept</div>
+
+    <!-- Question Area -->
+    <div id="quiz-question-area">
+      <h2 id="quiz-question-text" style="font-size:1.2rem;font-weight:700;margin-bottom:24px;line-height:1.5;">
+        Loading question…
+      </h2>
+
+      <div id="quiz-options">
+        <!-- Filled by JS -->
+      </div>
+
+      <!-- Hint -->
+      <button id="quiz-hint-btn" class="quiz-hint-btn" style="margin-top:12px;">
+        💡 Show Hint
+      </button>
+      <div id="quiz-hint-box" class="quiz-hint-box hidden"></div>
+
+      <!-- Feedback -->
+      <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+
+      <!-- Next Button -->
+      <div class="quiz-next-row">
+        <button id="quiz-next-btn" class="btn btn-primary hidden">
+          Next Question →
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /view-quiz -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- VIEW: RESULTS                                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="view-results" class="view">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button class="btn btn-ghost" data-nav="dashboard">← Dashboard</button>
+    <div class="nav-brand">
+      <div class="nav-brand-icon">🧠</div>
+      <span class="nav-brand-text">AdaptEd · Results</span>
+    </div>
+    <div></div>
+  </nav>
+
+  <div class="results-layout">
+    <h1 style="margin-bottom:24px;">Quiz Complete!</h1>
+
+    <!-- Score Circle -->
+    <div class="results-score-circle">
+      <span id="results-score">0%</span>
+    </div>
+    <div id="results-msg" class="results-msg">Processing…</div>
+
+    <!-- Stats Grid -->
+    <div id="results-stats"></div>
+
+    <!-- Weak Areas -->
+    <div id="results-weak" style="margin-bottom:24px;"></div>
+
+    <!-- Adaptation Preview -->
+    <div id="results-adapt" class="card" style="margin-bottom:32px;text-align:left;"></div>
+
+    <!-- Actions -->
+    <div class="results-actions">
+      <button id="next-module-btn" class="btn btn-primary btn-lg">
+        🚀 Continue to Next Module
+      </button>
+      <button class="btn btn-outline" data-nav="dashboard">
+        📊 View Dashboard
+      </button>
+    </div>
+  </div>
+</div><!-- /view-results -->
+<div id="view-completion" class="view">
+  <nav class="navbar">
+    <div class="nav-brand">
+      <div class="nav-brand-icon">🧠</div>
+      <span class="nav-brand-text">AdaptEd · Achievement</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" data-nav="dashboard">Dashboard</button>
+  </nav>
+
+  <div class="completion-layout">
+    <div class="completion-hero">
+      <div class="confetti-cannon">🎉</div>
+      <h1>Unit Completed!</h1>
+      <p id="completion-subtitle">You've mastered new concepts today. Here's your personalized report.</p>
+    </div>
+
+    <div class="completion-grid">
+      <!-- Card 1: LinkedIn Creator Agent -->
+      <div class="card completion-card" id="card-linkedin">
+        <div class="cc-status-badge">✨ AI Analysis Complete</div>
+        <div class="cc-icon linkedin-bg">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+        </div>
+        <h3>LinkedIn Agent</h3>
+        <p>Your performance has been analyzed. A high-impact vocational post is ready for your feed.</p>
+        <button type="button" class="btn btn-primary btn-sm cc-btn-stable" id="btn-view-linkedin-v2">🚀 Ready to Publish</button>
+      </div>
+
+      <!-- Card 2: AI Notes -->
+      <div class="card completion-card" id="card-notes">
+        <div class="cc-status-badge">📝 Generated</div>
+        <div class="cc-icon notes-bg">📋</div>
+        <h3>View AI Notes</h3>
+        <p>Review structured summaries, flashcards, and resources for this unit.</p>
+        <button type="button" class="btn btn-outline btn-sm cc-btn-stable" id="btn-view-notes-v2">See Notes →</button>
+      </div>
+
+      <!-- Card 3: Mentor -->
+      <div class="card completion-card" id="card-mentor">
+        <div class="cc-status-badge" id="mentor-priority-badge">👨‍🏫 Recommended</div>
+        <div class="cc-icon mentor-bg">🎓</div>
+        <h3>Connect with Mentor</h3>
+        <p id="mentor-summary-text">Get advanced insights or help with challenging concepts.</p>
+        <button type="button" class="btn btn-outline btn-sm cc-btn-stable" id="btn-view-mentor-v2">Get Support →</button>
+      </div>
+
+      <!-- Card 4: Attention -->
+      <div class="card completion-card" id="card-attention">
+        <div class="cc-status-badge">👁️ Analysis Ready</div>
+        <div class="cc-icon attention-bg">🎯</div>
+        <h3>Attention Report</h3>
+        <p>See how your focus and engagement varied during this learning module.</p>
+        <button type="button" class="btn btn-outline btn-sm cc-btn-stable" id="btn-view-attention-v2">See Report →</button>
+      </div>
+    </div>
+
+
+
+
+
+
+    <div class="completion-footer">
+      <button class="btn btn-primary btn-lg" data-nav="dashboard">Continue Journey →</button>
+    </div>
+  </div>
+</div><!-- /view-completion -->
+
+
+<!-- ═══════════════════════════════════════════════════════ -->
+<!-- VIEW: PROFILE                                           -->
+<!-- ═══════════════════════════════════════════════════════ -->
+<div id="view-profile" class="view">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <button class="btn btn-ghost" data-nav="dashboard">← Dashboard</button>
+    <div class="nav-brand">
+      <div class="nav-brand-icon">🧠</div>
+      <span class="nav-brand-text">AdaptEd · My Plan</span>
+    </div>
+    <button id="logout-btn" class="btn btn-ghost btn-sm">Logout</button>
+  </nav>
+
+  <div class="profile-layout">
+
+    <!-- Profile Header -->
+    <div class="profile-header-card">
+      <div class="profile-avatar" id="profile-avatar-letter">U</div>
+      <div class="profile-info">
+        <h2 id="profile-name">Learner</h2>
+        <p id="profile-email">—</p>
+        <p id="profile-joined" style="color:var(--txt-3);font-size:0.82rem;">—</p>
+        <div class="profile-xp-row">
+          <span class="profile-xp-chip">⚡ <strong id="profile-xp">0</strong> XP</span>
+          <span class="profile-xp-chip">📚 <strong id="profile-mods">0</strong> Modules</span>
+        </div>
+        <div id="profile-apikey-status" class="api-status api-missing">○ No API Key Set</div>
+      </div>
+    </div>
+
+    <!-- Update API Key -->
+    <div class="card" style="margin-bottom:24px;">
+      <h3 style="margin-bottom:12px;">🔑 Update API Key</h3>
+      <p class="text-muted" style="font-size:0.88rem;margin-bottom:16px;">Keep your Gemini API key current to ensure uninterrupted learning.</p>
+      <div class="input-row">
+        <input class="form-input" type="password" id="profile-key-input" placeholder="Paste new API key…" />
+        <button type="button" class="toggle-key-vis btn btn-icon" style="color:var(--txt-3)">👁</button>
+        <button id="update-api-key-btn" class="btn btn-primary btn-sm">Update</button>
+      </div>
+    </div>
+
+    <!-- Education Plan -->
+    <div class="dash-section-header">
+      <div class="dash-section-title">📋 Personalized Education Plan</div>
+    </div>
+    <div class="card" id="education-plan">
+      <p class="plan-empty-msg">Complete your first module to generate your plan.</p>
+    </div>
+
+  </div>
+</div><!-- /view-profile -->
+
+
+</div><!-- /view-profile -->
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- COMPLETION MODAL (At Body Root for Stability)        -->
+<!-- ════════════════════════════════════════════════════ -->
+<div id="completion-modal-overlay" class="modal-overlay hidden" style="z-index: 999999;">
+  <div class="completion-modal">
+    <button class="modal-close" id="btn-close-modal">✕</button>
+    <div id="completion-modal-content"></div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════════════ -->
+<!-- SCRIPTS — order matters                             -->
+<!-- ════════════════════════════════════════════════════ -->
+<script src="js/ui.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/adaptive.js"></script>
+<script src="js/api.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

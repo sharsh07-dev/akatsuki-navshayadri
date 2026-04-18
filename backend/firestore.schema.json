@@ -1,0 +1,184 @@
+{
+  "collections": {
+    "users": {
+      "docId": "{userId}",
+      "fields": {
+        "id": "string",
+        "name": "string",
+        "email": "string",
+        "phone": "string",
+        "role": "enum[student, parent, mentor, admin]",
+        "createdAt": "timestamp",
+        "xp": "number",
+        "level": "number",
+        "streakDays": "number",
+        "lastActiveAt": "timestamp",
+        "learningDNA": {
+          "preferredStyle": "enum[visual, auditory, reading, kinesthetic]",
+          "peakHours": "array<number>",
+          "avgSessionMinutes": "number",
+          "topicInterests": "array<string>"
+        },
+        "style_profile": {
+          "vector": "array<number>",
+          "dominantStyle": "string",
+          "updatedAt": "timestamp"
+        },
+        "parentId": "string|null",
+        "mentorId": "string|null",
+        "notifTokens": "array<string>"
+      },
+      "subcollections": {
+        "xp_log": {
+          "docId": "{logId}",
+          "fields": {
+            "amount": "number",
+            "reason": "string",
+            "timestamp": "timestamp"
+          }
+        }
+      }
+    },
+    "sessions": {
+      "docId": "{sessionId}",
+      "fields": {
+        "userId": "string",
+        "courseId": "string",
+        "lessonId": "string",
+        "startedAt": "timestamp",
+        "endedAt": "timestamp",
+        "durationSeconds": "number",
+        "raw_activity": {
+          "clickEvents": "number",
+          "scrollEvents": "number",
+          "inactivityPeriods": "array<number>",
+          "videoWatchPct": "number",
+          "tabSwitches": "number",
+          "mouseMovements": "number"
+        },
+        "attention_score": "number",
+        "status": "enum[active, completed, abandoned]"
+      }
+    },
+    "quizzes": {
+      "docId": "{quizAttemptId}",
+      "fields": {
+        "userId": "string",
+        "courseId": "string",
+        "lessonId": "string",
+        "topic": "string",
+        "difficulty": "enum[easy, medium, hard]",
+        "questions": "array<QuizQuestion>",
+        "score": "number",
+        "maxScore": "number",
+        "timeTakenSeconds": "number",
+        "submittedAt": "timestamp",
+        "attentionDuringQuiz": "number",
+        "masteryImpact": "number"
+      }
+    },
+    "predictions": {
+      "docId": "{userId}",
+      "fields": {
+        "userId": "string",
+        "updatedAt": "timestamp",
+        "attention": {
+          "predicted_score": "number",
+          "confidence": "number",
+          "trend": "enum[rising, falling, stable]",
+          "generatedAt": "timestamp"
+        },
+        "performance": {
+          "predicted_score": "number",
+          "recommended_difficulty": "enum[easy, medium, hard]",
+          "weak_topics": "array<string>",
+          "generatedAt": "timestamp"
+        },
+        "dropout_risk": {
+          "risk_level": "enum[low, medium, high]",
+          "risk_score": "number",
+          "factors": "array<string>",
+          "generatedAt": "timestamp"
+        },
+        "learning_style": {
+          "vector": "array<number>",
+          "dominant": "string",
+          "generatedAt": "timestamp"
+        }
+      }
+    },
+    "notes": {
+      "docId": "{noteId}",
+      "fields": {
+        "userId": "string",
+        "lessonId": "string",
+        "courseId": "string",
+        "title": "string",
+        "content": "string",
+        "tags": "array<string>",
+        "createdAt": "timestamp",
+        "updatedAt": "timestamp",
+        "aiGenerated": "boolean"
+      },
+      "subcollections": {
+        "flashcards": {
+          "docId": "{flashcardId}",
+          "fields": {
+            "front": "string",
+            "back": "string",
+            "mastered": "boolean",
+            "reviewCount": "number",
+            "lastReviewedAt": "timestamp"
+          }
+        }
+      }
+    },
+    "linkedin_posts": {
+      "docId": "{postId}",
+      "fields": {
+        "userId": "string",
+        "courseId": "string",
+        "draft": "string",
+        "status": "enum[draft, published, archived]",
+        "generatedAt": "timestamp",
+        "publishedAt": "timestamp|null",
+        "engagementHint": "string"
+      }
+    },
+    "mastery": {
+      "docId": "{userId}_{courseId}",
+      "fields": {
+        "userId": "string",
+        "courseId": "string",
+        "nodes": "array<MasteryNode>",
+        "overallScore": "number",
+        "updatedAt": "timestamp"
+      }
+    },
+    "alerts": {
+      "docId": "{alertId}",
+      "fields": {
+        "type": "enum[low_attention, missed_session, achievement, quiz_result, dropout_risk]",
+        "userId": "string",
+        "parentId": "string",
+        "message": "string",
+        "severity": "enum[info, warning, critical]",
+        "read": "boolean",
+        "createdAt": "timestamp",
+        "metadata": "object"
+      }
+    },
+    "mentor_sessions": {
+      "docId": "{mentorSessionId}",
+      "fields": {
+        "mentorId": "string",
+        "studentId": "string",
+        "scheduledAt": "timestamp",
+        "durationMinutes": "number",
+        "status": "enum[scheduled, completed, cancelled]",
+        "rateINR": "number",
+        "notes": "string"
+      }
+    }
+  }
+}
